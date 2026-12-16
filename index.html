@@ -286,18 +286,53 @@ p{margin:0}
 .steps p{color:var(--muted);font-size:15.5px}
 
 /* exports */
-.exp{position:relative;color:#fff;background:var(--deep);isolation:isolate;overflow:hidden}
-.exp > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.exp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,24,41,.95) 0%,rgba(10,24,41,.86) 50%,rgba(10,24,41,.7) 100%)}
-.exp-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
-.exp-grid .head{margin:0}
-.exp-grid .head p{color:#C2CEDC}
-.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
-.regions div{display:grid;gap:12px;align-content:start}
-.regions h3{font-size:18px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.22);display:flex;justify-content:space-between;align-items:baseline}
-.regions h3 small{font-weight:500;font-size:14px;color:#B9C6D6;font-variation-settings:"wdth" 100;letter-spacing:0}
-.regions ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.regions li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.exp{color:#fff;background:var(--deep);overflow:clip}
+.exp .head{margin-bottom:32px;align-items:flex-end}
+.exp .head > div{max-width:none}
+.exp .head > p{max-width:26em;color:#B9C6D6}
+@media (min-width:1081px){.exp .head{flex-wrap:nowrap}.exp .head h2{white-space:nowrap}.exp .head > p{flex:0 1 400px}}
+.x-stage{background:var(--deep)}
+.x-mapwrap{position:relative}
+.x-map{position:relative;cursor:pointer}
+.x-map svg{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+.x-land{fill:none;stroke-linecap:round;stroke-width:3.5;stroke:#2A3F5F}
+.x-land.served{stroke:#6F88AA}
+.x-land.home{stroke:#E8EEF5}
+.x-land.on{stroke:var(--signal)}
+.x-arc{fill:none;stroke:#fff;stroke-opacity:.3;stroke-width:.9;stroke-dasharray:1;stroke-dashoffset:1}
+.x-arc.hot{stroke-opacity:.95;stroke-width:1.5}
+.play .x-arc{animation:xdraw 1.4s var(--ease) var(--d,0s) forwards}
+.x-route{fill:none;stroke:var(--signal);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.play .x-route{animation:xdraw .9s var(--ease) forwards}
+@keyframes xdraw{to{stroke-dashoffset:0}}
+.x-pin{fill:#fff;stroke:var(--deep);stroke-width:1.2}
+.x-pin.hot{fill:var(--signal)}
+.x-pin.on{fill:var(--signal)}
+.x-home{fill:var(--signal);stroke:var(--deep);stroke-width:1.5}
+.x-ring{fill:none;stroke:var(--signal);stroke-width:1.2;opacity:.7}
+.x-from{fill:#fff;font-size:11.5px;font-weight:650;text-anchor:end;paint-order:stroke;stroke:var(--deep);stroke-width:4px;stroke-linejoin:round}
+.x-tag{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 12px));background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1;padding:8px 10px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.x-panel{position:absolute;left:var(--gut);bottom:24px;width:232px;display:grid;gap:20px;justify-items:start}
+.x-name{font-size:30px;line-height:1.05;font-weight:780;font-variation-settings:var(--wide);letter-spacing:-.02em;margin-bottom:8px}
+.x-km,.x-lang{font-size:15px;line-height:1.5;color:#C2CEDC}
+.x-tape{margin-top:24px;background:var(--signal);color:var(--ink);overflow:hidden}
+.x-tape > div{display:flex;width:max-content}
+.x-tape > div.lay{animation:xlay .8s cubic-bezier(.65,0,.35,1)}
+@keyframes xlay{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.x-tape span{display:flex;align-items:center;gap:24px;padding:0 12px;height:60px;white-space:nowrap;font-variation-settings:var(--cond);font-weight:800;font-size:19px;letter-spacing:.06em}
+.x-tape bdi{font-size:24px;letter-spacing:0;font-variation-settings:"wdth" 100}
+.x-tape b{font-variation-settings:"wdth" 125;letter-spacing:.03em}
+.x-tape svg{flex:none}
+.x-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 20px;margin-top:40px}
+.x-board h3{font-size:17px;display:flex;justify-content:space-between;align-items:baseline;padding:0 10px 12px;border-bottom:1px solid #33496A}
+.x-board h3 small{font-size:14px;font-weight:500;color:#9FB0C4;font-variation-settings:"wdth" 100}
+.x-board ul{list-style:none;margin:0;padding:4px 0 0}
+.x-board button{width:100%;min-height:44px;padding:0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;border-radius:6px;background:transparent;color:#fff;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer;transition:background-color .15s}
+.x-board button small{font-size:14px;font-weight:450;color:#9FB0C4;font-variant-numeric:tabular-nums}
+.x-board button:hover{background:#18304F}
+.x-board button[aria-pressed=true]{background:var(--signal);color:var(--ink)}
+.x-board button[aria-pressed=true] small{color:var(--ink)}
+.x-note{margin-top:32px;font-size:14px;color:#9FB0C4}
 
 /* insights */
 .grid-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -381,6 +416,7 @@ p{margin:0}
 .hero-tape{clip-path:inset(0 100% 0 0);animation:tapeIn 1.3s cubic-bezier(.65,0,.35,1) .9s forwards}
 @keyframes tapeIn{to{clip-path:inset(0 0 0 0)}}
 
+@media (max-width:720px) and (min-height:600px){.x-stage{position:sticky;top:var(--hdr);z-index:3;padding-top:8px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -396,6 +432,8 @@ p{margin:0}
 }
 /* tablet */
 @media (max-width:1080px){
+  .x-panel{position:static;width:auto;grid-template-columns:1fr auto;align-items:center;margin-top:16px;padding-inline:0}
+  .x-board{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cmp{grid-template-columns:1fr;margin-top:48px}
   :root{--hdr:72px}
   .nav,.hdr-tel{display:none}
@@ -410,7 +448,7 @@ p{margin:0}
   .stats div:nth-child(3){padding-left:0;border-left:0}
   .stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.2);margin-top:24px}
   .grid-p{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .how,.print,.why-wrap,.exp-grid,.faq-grid,.rfq-grid{grid-template-columns:1fr}
+  .how,.print,.why-wrap,.faq-grid,.rfq-grid{grid-template-columns:1fr}
   .vgrid{grid-template-columns:1fr}
   .vcard{flex-direction:row}
   .vcard .img{aspect-ratio:auto;width:38%;flex:none}
@@ -500,7 +538,22 @@ p{margin:0}
   .why{grid-template-columns:1fr;gap:32px}
   .certs{grid-template-columns:1fr}
   .certs div + div{border-left:0;border-top:1px solid var(--line)}
-  .regions{grid-template-columns:1fr}
+  .x-mapwrap{padding-inline:0}
+  .x-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px;margin-top:24px}
+  .x-board button,.x-board h3{padding-inline:8px}
+  .x-board button{font-size:15px}
+  .x-land{stroke-width:4}
+  .x-arc{stroke-width:1.6}
+  .x-route{stroke-width:5}
+  .x-from,.x-lang{display:none}
+  .x-tag{font-size:13px;padding:6px 8px;transform:translate(-50%,calc(-100% - 8px))}
+  .x-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-inline:var(--gut)}
+  .x-panel .btn{min-height:44px;padding:0 18px;font-size:15px}
+  .x-name{font-size:20px;margin-bottom:2px}
+  .x-km{font-size:13.5px}
+  .x-tape{margin-top:12px}
+  .x-tape span{height:44px;font-size:15px;gap:16px}
+  .x-tape bdi{font-size:19px}
   .form{grid-template-columns:1fr}
   .faq details p{padding-right:0}
   .faq summary{font-size:17px}
@@ -943,23 +996,59 @@ p{margin:0}
 
 <!-- EXPORTS -->
 <section class="sec exp on-dark" id="exports">
-  <img src="https://images.unsplash.com/photo-1590497008432-598f04441de8?auto=format&fit=crop&w=1800&q=65" alt="" loading="lazy">
-  <div class="wrap exp-grid">
+  <div class="wrap">
     <div class="head">
-      <div>
-        <h2>In the ground in 18 countries</h2>
-        <p>From Gulf pipelines to Australian fibre rollouts, WARMAT® ships from India with the export paperwork your port needs.</p>
-        <p><a class="btn btn-primary" href="#quote" style="margin-top:8px">Get a delivered price</a></p>
+      <div><h2>In the ground in 18 countries</h2></div>
+      <p>WARMAT® ships from India with the export paperwork your port needs. Pick a country to see its route and a sample print.</p>
+    </div>
+  </div>
+  <div class="x-stage" id="xstage">
+    <div class="wrap x-mapwrap">
+      <div class="x-map" id="xmap" aria-hidden="true">
+        <svg viewBox="0 62 1000 350"></svg>
+        <span class="x-tag" id="xtag"></span>
+      </div>
+      <div class="x-panel">
+        <div aria-live="polite"><p class="x-name" id="xname">UAE</p><p class="x-km" id="xkm"></p><p class="x-lang" id="xlang"></p></div>
+        <a class="btn btn-primary" href="#quote" id="xcta">Get a delivered price</a>
       </div>
     </div>
-    <div class="regions">
-      <div><h3>Middle East <small>6</small></h3><ul><li>UAE</li><li>Saudi Arabia</li><li>Oman</li><li>Qatar</li><li>Kuwait</li><li>Bahrain</li></ul></div>
-      <div><h3>Asia <small>4</small></h3><ul><li>Nepal</li><li>Bangladesh</li><li>Sri Lanka</li><li>South Korea</li></ul></div>
-      <div><h3>Africa <small>3</small></h3><ul><li>Ghana</li><li>Tanzania</li><li>Congo</li></ul></div>
-      <div><h3>Europe <small>2</small></h3><ul><li>Ireland</li><li>Portugal</li></ul></div>
-      <div><h3>Americas <small>2</small></h3><ul><li>United States</li><li>Chile</li></ul></div>
-      <div><h3>Oceania <small>1</small></h3><ul><li>Australia</li></ul></div>
+    <div class="x-tape" aria-hidden="true"><div id="xtape"></div></div>
+  </div>
+  <div class="wrap">
+    <div class="x-board" id="xboard">
+      <div><h3>Middle East <small>6</small></h3><ul>
+        <li><button type="button" data-c="ae" data-v="United Arab Emirates" data-p="Arabic and English" data-w="تحذير" data-l="ar" aria-pressed="true"><span>UAE</span><small>1,860<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="sa" data-v="Saudi Arabia" data-p="Arabic and English" data-w="تحذير" data-l="ar" aria-pressed="false"><span>Saudi Arabia</span><small>2,640<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="om" data-v="Oman" data-p="Arabic and English" data-w="تحذير" data-l="ar" aria-pressed="false"><span>Oman</span><small>1,450<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="qa" data-v="Qatar" data-p="Arabic and English" data-w="تحذير" data-l="ar" aria-pressed="false"><span>Qatar</span><small>2,150<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="kw" data-v="Kuwait" data-p="Arabic and English" data-w="تحذير" data-l="ar" aria-pressed="false"><span>Kuwait</span><small>2,550<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="bh" data-v="Bahrain" data-p="Arabic and English" data-w="تحذير" data-l="ar" aria-pressed="false"><span>Bahrain</span><small>2,250<span class="sr"> km</span></small></button></li>
+      </ul></div>
+      <div><h3>Asia <small>4</small></h3><ul>
+        <li><button type="button" data-c="np" data-v="Nepal" data-p="Nepali and English" data-w="सावधान" data-l="ne" aria-pressed="false"><span>Nepal</span><small>1,380<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="bd" data-v="Bangladesh" data-p="Bengali and English" data-w="সাবধান" data-l="bn" aria-pressed="false"><span>Bangladesh</span><small>1,820<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="lk" data-v="Sri Lanka" data-p="Tamil and English" data-w="எச்சரிக்கை" data-l="ta" aria-pressed="false"><span>Sri Lanka</span><small>1,950<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="kr" data-v="South Korea" data-p="Korean and English" data-w="주의" data-l="ko" aria-pressed="false"><span>South Korea</span><small>5,390<span class="sr"> km</span></small></button></li>
+      </ul></div>
+      <div><h3>Africa <small>3</small></h3><ul>
+        <li><button type="button" data-c="gh" data-v="Ghana" data-p="English" aria-pressed="false"><span>Ghana</span><small>8,000<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="tz" data-v="Tanzania" data-p="Swahili and English" data-w="TAHADHARI" data-l="sw" aria-pressed="false"><span>Tanzania</span><small>5,150<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="cg" data-v="Congo" data-p="French and English" data-w="ATTENTION" data-l="fr" aria-pressed="false"><span>Congo</span><small>6,910<span class="sr"> km</span></small></button></li>
+      </ul></div>
+      <div><h3>Europe <small>2</small></h3><ul>
+        <li><button type="button" data-c="ie" data-v="Ireland" data-p="English" aria-pressed="false"><span>Ireland</span><small>7,240<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="pt" data-v="Portugal" data-p="Portuguese and English" data-w="ATENÇÃO" data-l="pt" aria-pressed="false"><span>Portugal</span><small>7,740<span class="sr"> km</span></small></button></li>
+      </ul></div>
+      <div><h3>Americas <small>2</small></h3><ul>
+        <li><button type="button" data-c="us" data-v="United States" data-p="English" aria-pressed="false"><span>United States</span><small>12,440<span class="sr"> km</span></small></button></li>
+        <li><button type="button" data-c="cl" data-v="Chile" data-p="Spanish and English" data-w="PRECAUCIÓN" data-l="es" aria-pressed="false"><span>Chile</span><small>16,250<span class="sr"> km</span></small></button></li>
+      </ul></div>
+      <div><h3>Oceania <small>1</small></h3><ul>
+        <li><button type="button" data-c="au" data-v="Australia" data-p="English" aria-pressed="false"><span>Australia</span><small>10,330<span class="sr"> km</span></small></button></li>
+      </ul></div>
     </div>
+    <p class="x-note">Distances are straight lines in km from Ahmedabad to each capital city.</p>
   </div>
 </section>
 
@@ -1011,7 +1100,7 @@ p{margin:0}
       <div class="direct">
         <a href="tel:+919375097333"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+91 93750 97333</a>
         <a href="mailto:sales@warmate.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>sales@warmate.com</a>
-        <a href="https://wa.me/919375097333?text=Hello%20WARMAT%20sales%2C%20I%E2%80%99d%20like%20a%20price%20for%20" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z"/></svg>Chat on WhatsApp</a>
+        <a href="https://wa.me/919375097333?text=Hello%20WARMAT%20sales%2C%20I%E2%80%99d%20like%20a%20price%20for%20" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chat on WhatsApp</a>
         <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>706–708 Palak Prime, Iscon Ambli Road, opposite DoubleTree by Hilton, Ahmedabad, Gujarat 380058, India</span>
       </div>
     </div>
@@ -1071,10 +1160,10 @@ p{margin:0}
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/919375097333?text=Hello%20WARMAT%20sales%2C%20I%E2%80%99d%20like%20a%20price%20for%20" target="_blank" rel="noopener" aria-label="Chat with WARMAT sales on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a3.5 3.5 0 01-1.7-1.7l.8-1-1-2z"/></svg></a>
+<a class="wa" href="https://wa.me/919375097333?text=Hello%20WARMAT%20sales%2C%20I%E2%80%99d%20like%20a%20price%20for%20" target="_blank" rel="noopener" aria-label="Chat with WARMAT sales on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 <div class="mbar">
   <a class="btn btn-primary" href="#quote">Request a quote</a>
-  <a class="wa-sm" href="https://wa.me/919375097333?text=Hello%20WARMAT%20sales%2C%20I%E2%80%99d%20like%20a%20price%20for%20" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.9-1z"/></svg></a>
+  <a class="wa-sm" href="https://wa.me/919375097333?text=Hello%20WARMAT%20sales%2C%20I%E2%80%99d%20like%20a%20price%20for%20" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </div>
 
 <script>
@@ -1134,6 +1223,42 @@ p{margin:0}
   codes.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='sw';b.style.background=c[1];b.style.color=c[2];if(c[0]==='White')b.style.borderColor='#B6C0C9';b.textContent=c[0];b.setAttribute('aria-pressed',i===1);
     b.addEventListener('click',()=>{$$('.sw',sw).forEach(x=>x.setAttribute('aria-pressed',x===b));paint(c)});sw.appendChild(b)});
   paint(codes[1]);
+
+  // exports map: dots and routes are drawn here, the country list works as plain HTML
+  {const bits='000000400c001ffff0000000010007ff00000000|00000f096fc00fffe000000002003ffff3020000|00001de9cf600fffc000000006067fffff07c000|040001f86ff007ffe0000060020fffffffbfe401|3ff061fee37c0fffe00003e0000ffffffffffe1c|7fffff983b1c07ff800007fe04f6ffffffffffff|3fffffffff2f0ffc00000fff5fffffffffffffff|fffffffffc1d87f82c001ff8ffffffffffffffff|7ffffffffa7e07e01e003efaffffffffffffffff|3ffffffff00e03c000007dfffffffffffffffffe|7fffffffc0f003c00000f9ffffffffffffffff7c|7ebfffffc03800800000fdfffffffffffffff8f0|0e07ffffc07900000000f8fffffffffffffe1100|0600ffffe03f8000001019fffffffffffff80700|1000fffff83f8000001051fffffffffffff00700|40007ffffe7fe000006847fffffffffffff00600|0000bfffff7ff000005dfffffffffffffffe0400|00001fffff7ff000001dfffffffffffffffc0000|00001ffffffc1000000ffffffffffffffffd0000|00000ffffffe3800001ffffffffffffffff80000|00000fffffffc0000007ffe9f3fffffffff80000|00000ffffffd00000007efc1effffffffff20000|00000ffffff80000007e73c0e7ffffffff820000|00000ffffff00000007c4b5ff3ffffffff800000|00000fffffe000000078013ff3ffffffe1000000|000007ffffc000000070c13ff3fffffffd840000|000003ffffc00000003fc08bfffffffff1bc0000|000001ffff800000007fc007fffffffff8600000|0000007fff000000007ffbd7fffffffff8400000|000000bfd1000000007fffffeffffffff8000000|0000007f0100000001fffffbf3fffffff8000000|0000001f0000000003fffffbf06ffffff0000000|0000000f0000000003fffffdff07ffffe8000000|000000070840000007fffffdff01f8fe00000000|000000079808000003fffffcff01f0fd00000000|00000001f800000003fffffe7c01e07e04000000|000000001e00000007ffffff7001c03e00000000|000000000600000003ffffffc000c00e00000000|00000000021e800003ffffffb800c00600000000|00000000017fc00001fffffff000202002000000|00000000003fe00000fdfffff000201002000000|00000000003ffc0000007fffe000006820000000|00000000007ffc0000003fffc0000018e0000000|0000000000fffe0000007fff80000019e0000000|00000000007fff8000003fff0000000ce82c0000|0000000000fffff000001ffe00000004080f1000|0000000000fffff800001ffe0000000280078000|00000000007ffff800001ffe0000000000024000|00000000003ffff000000fff0000000000000000|00000000003fffe000001fff0000000000720000|00000000001fffe000001fff1000000001f30000|00000000000fffe000001ffe7000000007fb0000|000000000007ffe000001ff83000000007ff8000|000000000007ffc000000ff8600000003fffc040|000000000007ff0000000ffc600000007fffe000|000000000007fe0000000ff0000000007ffff000|000000000007fe0000000ff0000000003ffff000|00000000000ffc00000007e0000000003ffff000|00000000000ffc00000003e0000000003f3fe000|00000000000ff80000000380000000003c17e000|00000000000fe00000000000000000000007c000|00000000001fe00000000000000000000003c000|00000000000f8000000000000000000000000006|00000000001e0000000000000000000000008008|00000000000f0000000000000000000000008008|00000000001e0000000000000000000000000030'.split('|'),land={"ae":"411.2","au":"65l.3 65q 69z.5 6a6.2 6ed.8 6em.2 6it.12 6n6.16 6rl.18 6w1.19 70i.18 74y.18 79e.6 79m.9 7du.4 7e3 7e5.6 7il.5 7n2.4 7w0 80g","bd":"3x2 41i.2","cl":"6gd 6kt 6p9 6tp 72k 770 7bg 7fw 7kb.2 7t7 823","gh":"4r0 4vg.2 4zw.2","ie":"1wp 215","in":"3f3.3 3jj.3 3nz.3 3sd.7 3so.2 3wu.8 3x3.2 419.9 45r.6 4a7.5 4en.4 4j3.3 4nk.2 4s0.2","kr":"36v.2 3bb.2","lk":"4wi 50y","np":"3o2.2 3sk.2","om":"413 45j 49x.3","pt":"2w9 30p 355","sa":"3j2.2 3ni.4 3ry.6 3we.6 40v.6 45b.8 49s.5","tz":"5i3.3 5mj.4 5qz.4 5vg.3 5zx.2","us":"1hg.3 1hp.2 1lx.2 1qb 1qo 1up 2d0.17 2hg.19 2i5 2lw.19 2mi.4 2qc.19 2qx.4 2us.24 2z8.23 33p.21 386.20 3cn.18 3h9.11 3lp 3lr.3 3lv 3lz 3qf"},pts={"ae":[639,199.4],"sa":[616.9,198.6],"om":[650.5,202],"qa":[630.8,196.8],"kw":[620.7,184.1],"bh":[628.1,193.9],"np":[727.9,189.3],"bd":[742.6,201.3],"lk":[712.2,251.1],"kr":[847.6,157.8],"gh":[482.2,254.9],"tz":[585.5,288.8],"cg":[526.6,283.3],"ie":[464.8,101.2],"pt":[456.5,153.9],"us":[261.4,153.3],"cl":[279.7,370.9],"au":[911.3,376.8]},home=[691.3,203.7];
+  const map=$('#xmap'),svg=$('svg',map),tag=$('#xtag'),stage=$('#xstage'),btns=$$('#xboard button');
+  const dot=i=>'M'+((i%160+.5)*6.25)+' '+((Math.floor(i/160)+.5)*6.25)+'h0';
+  const cells={};for(const k in land)cells[k]=land[k].split(' ').flatMap(r=>{const[a,n]=r.split('.');return Array.from({length:+n||1},(_,i)=>parseInt(a,36)+i)});
+  const taken=new Set(Object.values(cells).flat());let base='';
+  bits.forEach((row,r)=>[...row].forEach((h,q)=>{for(let b=0;b<4;b++)if(parseInt(h,16)>>(3-b)&1){const i=r*160+q*4+b;if(!taken.has(i))base+=dot(i)}}));
+  const arc=k=>{const[x,y]=pts[k],d=Math.hypot(x-home[0],y-home[1]);return 'M'+home+'Q'+(x+home[0])/2+' '+((y+home[1])/2-d*.28)+' '+x+' '+y};
+  const far=k=>Math.hypot(pts[k][0]-home[0],pts[k][1]-home[1]);
+  svg.innerHTML='<path class="x-land" d="'+base+'"/>'+Object.keys(cells).map(k=>'<path class="x-land '+(k==='in'?'home':'served')+'" data-k="'+k+'" d="'+cells[k].map(dot).join('')+'"/>').join('')
+    +Object.keys(pts).map(k=>'<path class="x-arc" pathLength="1" data-k="'+k+'" style="--d:'+(far(k)/900).toFixed(2)+'s" d="'+arc(k)+'"/>').join('')
+    +'<path class="x-route" pathLength="1"/>'+Object.keys(pts).map(k=>'<circle class="x-pin" data-k="'+k+'" cx="'+pts[k][0]+'" cy="'+pts[k][1]+'" r="3"/>').join('')
+    +'<circle class="x-ring" cx="'+home[0]+'" cy="'+home[1]+'" r="9"/><circle class="x-home" cx="'+home[0]+'" cy="'+home[1]+'" r="4.5"/><text class="x-from" x="'+(home[0]-4)+'" y="'+(home[1]+25)+'">Ahmedabad</text>';
+  const route=$('.x-route',svg),tape=$('#xtape');
+  const tri='<svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><path d="M13 1.5L25 22.5H1z" fill="#0E2038"/><path d="M13 9v6.5M13 17.6v2" stroke="#FFC20E" stroke-width="2.4"/></svg>';
+  const pick=(btn,animate)=>{const k=btn.dataset.c,d=btn.dataset,name=$('span',btn).textContent;
+    btns.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+    $$('.x-land,.x-pin',svg).forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+    $$('.x-pin',svg).forEach(e=>e.setAttribute('r',e.dataset.k===k?5:3));
+    route.setAttribute('d',arc(k));
+    tag.textContent=name;tag.style.left='clamp('+(tag.offsetWidth/2+4)+'px,'+pts[k][0]/10+'%,calc(100% - '+(tag.offsetWidth/2+4)+'px))';tag.style.top=(pts[k][1]-62)/3.5+'%';
+    $('#xname').textContent=name;$('#xkm').textContent=$('small',btn).firstChild.textContent+' km from Ahmedabad';$('#xlang').textContent='Sample print: '+d.p;
+    const one='<span>'+tri+(d.w?'<bdi lang="'+d.l+'">'+d.w+'</bdi>':'')+'CAUTION: ELECTRIC CABLE BELOW'+tri+'<b>WARMAT®</b></span>';tape.innerHTML=one.repeat(8);
+    if(animate){[[route,'animation'],[tape,'lay']].forEach(([e,m])=>{if(m==='lay'){e.classList.remove('lay');void e.offsetWidth;e.classList.add('lay')}else{e.style.animation='none';void e.getBoundingClientRect();e.style.animation=''}})}
+  };
+  let current=btns[0];
+  const hot=k=>$$('.x-arc,.x-pin',svg).forEach(e=>e.classList.toggle('hot',e.dataset.k===k));
+  const choose=b=>{if(b!==current){current=b;pick(b,true)}};
+  btns.forEach(b=>{b.addEventListener('click',()=>choose(b));b.addEventListener('pointerenter',()=>hot(b.dataset.c));b.addEventListener('pointerleave',()=>hot(''))});
+  const near=e=>{const r=svg.getBoundingClientRect(),z=r.width/1000,best=Object.keys(pts).map(k=>[Math.hypot(r.left+pts[k][0]*z-e.clientX,r.top+(pts[k][1]-62)*z-e.clientY),k]).sort((a,b)=>a[0]-b[0])[0];return best[0]<30?best[1]:''};
+  map.addEventListener('pointermove',e=>hot(near(e)));map.addEventListener('pointerleave',()=>hot(''));
+  map.addEventListener('click',e=>{const k=near(e);if(k)choose(btns.find(b=>b.dataset.c===k))});
+  pick(current,false);
+  $('#xcta').addEventListener('click',()=>{const f=$('#f-country');f.value=current.dataset.v;f.closest('.f').classList.remove('invalid');f.removeAttribute('aria-invalid')});
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){stage.classList.add('play');io.disconnect()}}),{threshold:.25});io.observe(stage)}else stage.classList.add('play');}
 
   // hide the mobile quote bar while the form is on screen
   const mbar=$('.mbar');
